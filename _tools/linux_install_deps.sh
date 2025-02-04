@@ -8,18 +8,8 @@ else
     distrib=unknown
 fi
 
-if [ "$distrib" = "ubuntu" -o "$distrib" = "linuxmint" -o "$distrib" = "debian" ]; then
+if [ "$distrib" = "ubuntu" -o "$distrib" = "altlinux" -o "$distrib" = "linuxmint" -o "$distrib" = "debian" ]; then
     echo "Building on Linux variant ($distrib)"
-
-    dpkg -l | grep gcc-multilib >/dev/null 2>&1
-    if [ "$?" != 0 ]; then
-        install="$install gcc-multilib"
-    fi
-
-    dpkg -l | grep g++-multilib >/dev/null 2>&1
-    if [ "$?" != 0 ]; then
-        install="$install g++-multilib"
-    fi
 
     which cmake >/dev/null 2>&1
     if [ "$?" != 0 ]; then
